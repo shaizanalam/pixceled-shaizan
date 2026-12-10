@@ -1,0 +1,20 @@
+1:"$Sreact.fragment"
+2:I[9766,[],""]
+3:I[8924,[],""]
+4:I[3486,["619","static/chunks/619-ba102abea3e3d0e4.js","282","static/chunks/282-2df031bff955009c.js","345","static/chunks/app/not-found-e10b333e59995730.js"],"default"]
+5:I[1959,[],"ClientPageRoot"]
+6:I[1344,["619","static/chunks/619-ba102abea3e3d0e4.js","754","static/chunks/754-050fdfebe80c528e.js","496","static/chunks/496-3138fed2b0cba31e.js","282","static/chunks/282-2df031bff955009c.js","591","static/chunks/591-fc95da3774a83449.js","974","static/chunks/app/page-3f0dd22482c5b72d.js"],"default"]
+9:I[4431,[],"OutletBoundary"]
+b:I[5278,[],"AsyncMetadataOutlet"]
+d:I[4431,[],"ViewportBoundary"]
+f:I[4431,[],"MetadataBoundary"]
+10:"$Sreact.suspense"
+12:I[7150,[],""]
+:HL["/_next/static/css/4ba010c6ede81b81.css","style"]
+0:{"P":null,"b":"nFLJ5MHu4ohr979IYSCUG","p":"","c":["",""],"i":false,"f":[[["",{"children":["__PAGE__",{}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/4ba010c6ede81b81.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"__variable_57cccf __variable_0c8322","children":["$","body",null,{"className":"antialiased selection:bg-[#f29b38] selection:text-[#15111f]","children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L4",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}],{"children":["__PAGE__",["$","$1","c",{"children":[["$","$L5",null,{"Component":"$6","searchParams":{},"params":{},"promises":["$@7","$@8"]}],null,["$","$L9",null,{"children":["$La",["$","$Lb",null,{"promise":"$@c"}]]}]]}],{},null,false]},null,false],["$","$1","h",{"children":[null,[["$","$Ld",null,{"children":"$Le"}],null],["$","$Lf",null,{"children":["$","div",null,{"hidden":true,"children":["$","$10",null,{"fallback":null,"children":"$L11"}]}]}]]}],false]],"m":"$undefined","G":["$12",[]],"s":false,"S":true}
+7:{}
+8:"$0:f:0:1:2:children:1:props:children:0:props:params"
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#8ed2f2"}]]
+a:null
+c:{"metadata":[["$","title","0",{"children":"Shaizan Alam | Full-Stack Developer, AI Builder & IoT Tinkerer"}],["$","meta","1",{"name":"description","content":"Shaizan Alam (Shaizan) — Full-Stack Developer, AI Builder & IoT Tinkerer from Chhattisgarh, India. Creator of Chhattisgarh Coaching Institute (CCI), XPLORA 6.0, Gillu AI, and President of Turing Tribe Club."}],["$","link","2",{"rel":"author","href":"https://shaizan.runs-on.dev"}],["$","meta","3",{"name":"author","content":"Shaizan Alam"}],["$","meta","4",{"name":"keywords","content":"Shaizan,Shaizan Alam,Full-Stack Developer,AI Builder,IoT Tinkerer,Next.js,React,TypeScript,XPLORA 6.0,Chhattisgarh Coaching Institute,Gillu AI,Turing Tribe Club"}],["$","meta","5",{"name":"creator","content":"Shaizan Alam"}],["$","meta","6",{"property":"og:title","content":"Shaizan Alam — Full-Stack Developer & AI Builder"}],["$","meta","7",{"property":"og:description","content":"Official portfolio of Shaizan Alam — Full-stack web platforms, bilingual AI assistants, WebRTC apps, and ESP32 IoT builds."}],["$","meta","8",{"property":"og:url","content":"https://shaizan.runs-on.dev"}],["$","meta","9",{"property":"og:site_name","content":"Shaizan Alam"}],["$","meta","10",{"property":"og:locale","content":"en_US"}],["$","meta","11",{"property":"og:type","content":"website"}],["$","meta","12",{"name":"twitter:card","content":"summary"}],["$","meta","13",{"name":"twitter:title","content":"Shaizan Alam — Full-Stack Developer & AI Builder"}],["$","meta","14",{"name":"twitter:description","content":"Official portfolio of Shaizan Alam — Full-stack web platforms, bilingual AI assistants, WebRTC apps, and ESP32 IoT builds."}]],"error":null,"digest":"$undefined"}
+11:"$c:metadata"
