@@ -141,6 +141,8 @@ export function WorldHero({
   const [typedDialogue, setTypedDialogue] = useState("");
   const [coinPops, setCoinPops] = useState<Array<{ id: number; key: number }>>([]);
   const [isMobile, setIsMobile] = useState(false);
+  const [scaleP, setScaleP] = useState(4);
+  const [canvasW, setCanvasW] = useState(1440);
 
   const camRef = useRef(0);
   const prevCamRef = useRef(0);
@@ -154,7 +156,10 @@ export function WorldHero({
   useEffect(() => {
     const check = () => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setIsMobile(window.innerWidth < 810 || reduced);
+      const w = window.innerWidth;
+      setIsMobile(w < 810 || reduced);
+      setScaleP(w >= 810 ? 4 : 3);
+      setCanvasW(w);
     };
     check();
     window.addEventListener("resize", check);
@@ -253,6 +258,7 @@ export function WorldHero({
             ? Math.round(lw * 0.25)
             : Math.round(lw * 0.26);
 
+          // 1. Sky + Cream Horizon Band with multi-step pixel checkerboard dither
           ctx.fillStyle = "#8ed2f2";
           ctx.fillRect(0, 0, lw, groundY);
 
@@ -260,12 +266,18 @@ export function WorldHero({
           ctx.fillStyle = "#fff7e6";
           ctx.fillRect(0, horizonY, lw, 46);
 
-          for (let x = 0; x < lw; x += 2) {
-            ctx.fillRect(x, horizonY - 4, 1, 1);
-            ctx.fillRect(x + 1, horizonY - 2, 1, 1);
-            ctx.fillRect(x, horizonY - 2, 1, 1);
+          for (let x = 0; x < lw; x++) {
+            // Sparse top row
+            if (x % 4 === 0) ctx.fillRect(x, horizonY - 8, 1, 1);
+            if ((x + 2) % 4 === 0) ctx.fillRect(x, horizonY - 6, 1, 1);
+            // Mid 50/50 checkerboard
+            if (x % 2 === 0) ctx.fillRect(x, horizonY - 4, 1, 1);
+            if (x % 2 === 1) ctx.fillRect(x, horizonY - 3, 1, 1);
+            // Dense bottom row
+            if (x % 4 !== 0) ctx.fillRect(x, horizonY - 1, 1, 1);
           }
 
+          // 2. Sun
           const sunX = lw - (vw >= 810 ? 48 : 30);
           const sunY = vw >= 810 ? 28 : 22;
           ctx.fillStyle = "#fff7e6";
@@ -276,12 +288,14 @@ export function WorldHero({
           ctx.fillStyle = "#fff7e6";
           ctx.fillRect(sunX - 2, sunY - 2, 2, 2);
 
+          // 3. Clouds
           const cloudOffset = Math.round(activeCam * 0.12 + time * 3);
           for (let i = -1; i < 6; i++) {
             const cx = ((i * 115 - cloudOffset) % (lw + 140)) - 40;
             drawCloud(ctx, Math.round(cx), 22 + (i % 3) * 14, i % 2 === 0 ? 28 : 20);
           }
 
+          // 4. Lavender Mountains (0.15x)
           const mtOffset = Math.round(activeCam * 0.15);
           for (let i = -1; i < Math.ceil(lw / 90) + 3; i++) {
             const mx = i * 90 - (mtOffset % 90);
@@ -307,6 +321,7 @@ export function WorldHero({
             ctx.fill();
           }
 
+          // 5. Rolling Hills + Cottages + Orange Trees (0.4x)
           const hillOffset = Math.round(activeCam * 0.4);
           for (let i = -1; i < Math.ceil(lw / 110) + 3; i++) {
             const hx = i * 110 - (hillOffset % 110);
@@ -325,23 +340,19 @@ export function WorldHero({
             drawOrangeTree(ctx, hx + 92, groundY - 6);
           }
 
+          // 6. Signpost wooden posts (signboard labels rendered crisply in HTML overlay)
           if (!autoMode) {
             for (const wp of WORLD_WAYPOINTS) {
               const sx = playerScreenX + Math.round(wp.at - activeCam);
               if (sx < -40 || sx > lw + 40) continue;
+              ctx.fillStyle = "#15111f";
+              ctx.fillRect(sx - 2, groundY - 14, 5, 14);
               ctx.fillStyle = "#6b402f";
               ctx.fillRect(sx - 1, groundY - 14, 3, 14);
-              ctx.fillStyle = "#15111f";
-              ctx.fillRect(sx - 14, groundY - 26, 29, 13);
-              ctx.fillStyle = "#fff7e6";
-              ctx.fillRect(sx - 13, groundY - 25, 27, 11);
-              ctx.fillStyle = "#f29b38";
-              ctx.fillRect(sx - 13, groundY - 16, 27, 2);
-              ctx.fillStyle = "#15111f";
-              ctx.fillRect(sx - 9, groundY - 21, 19, 2);
             }
           }
 
+          // 7. Coins + Hitbox Collection
           const coinList = autoMode ? MOBILE_COINS : DESKTOP_COINS;
           const collectedSet = autoMode
             ? collectedMobileRef.current
@@ -390,6 +401,7 @@ export function WorldHero({
             }
           }
 
+          // 8. Shaizan Player Sprite
           const walkingRecently = autoMode || now - lastMoveTimeRef.current < 160;
           const walkTick = autoMode ? time * 7 : walkClockRef.current;
           const playerFrame =
@@ -404,6 +416,7 @@ export function WorldHero({
           const playerY = groundY - 16 - Math.round(jumpRef.current.y);
           drawShaizanPixelSprite(ctx, playerScreenX, playerY, playerFrame, blinking);
 
+          // 9. Foreground Flowers & Grass (1.25x)
           const fgOffset = Math.round(activeCam * 1.25);
           for (let i = -1; i < Math.ceil(lw / 38) + 2; i++) {
             const fx = i * 38 - (fgOffset % 38);
@@ -464,6 +477,9 @@ export function WorldHero({
     ? 0
     : Math.max(0, Math.min(1, (cam - 120) / 50));
 
+  const lwApprox = Math.max(100, Math.ceil(canvasW / scaleP));
+  const playerLogicalX = Math.round(lwApprox * 0.26);
+
   return (
     <section
       id="top"
@@ -479,20 +495,46 @@ export function WorldHero({
           className="pixelated absolute inset-0 w-full h-full block pointer-events-none"
         />
 
+        {/* Crisp HTML Wooden Signboards synced with canvas post coordinates */}
+        {!isMobile && (
+          <div
+            className="absolute inset-x-0 bottom-[210px] z-10 pointer-events-none"
+            aria-hidden="true"
+          >
+            {WORLD_WAYPOINTS.map((wp) => {
+              const leftPx = (playerLogicalX + Math.round(wp.at - cam)) * scaleP;
+              if (leftPx < -160 || leftPx > canvasW + 160) return null;
+              return (
+                <div
+                  key={wp.id}
+                  className="absolute bottom-0 -translate-x-1/2 bg-[#fff7e6] px-box-sm [--bw:3px] min-w-[116px] text-center"
+                  style={{ left: `${leftPx}px` }}
+                >
+                  <div className="px-3.5 py-1.5 font-pixel text-xs font-semibold tracking-widest text-[#15111f] uppercase">
+                    {wp.label}
+                  </div>
+                  <div className="h-2 bg-[#f29b38] border-t-[3px] border-[#15111f]" />
+                </div>
+              );
+            })}
+          </div>
+        )}
+
         <div
           className="hero-ground-strip absolute inset-x-0 bottom-0 h-[120px] m:h-[160px] pointer-events-none"
           aria-hidden="true"
         />
 
+        {/* World 1 Progress HUD */}
         {!isMobile && (
           <div
-            className="absolute top-22 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none"
+            className="absolute top-20 m:top-22 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none"
             style={{
               opacity: hudOpacity,
               transform: `translate(-50%, ${hudOpacity < 1 ? "-8px" : "0px"})`,
             }}
           >
-            <span className="ui-label text-[#15111f] mb-2.5">
+            <span className="ui-label text-[#15111f] mb-3">
               WORLD 1 · SHAIZAN&apos;S PORTFOLIO
             </span>
             <div className="relative w-[min(560px,84vw)] h-5 bg-[#fff7e6] px-box-sm [--bw:3px] [--sh:transparent]">
@@ -504,11 +546,11 @@ export function WorldHero({
               {WORLD_WAYPOINTS.map((wp) => (
                 <div
                   key={wp.id}
-                  className="absolute top-0 bottom-0 -translate-x-1/2 flex flex-col items-center"
+                  className="absolute top-0 -translate-x-1/2"
                   style={{ left: `${wp.pct}%` }}
                 >
-                  <div className="w-[3px] h-full bg-[#15111f]" />
-                  <span className="font-pixel text-[11px] tracking-wider text-[#15111f] mt-2 whitespace-nowrap uppercase">
+                  <div className="w-[3px] h-5 bg-[#15111f]" />
+                  <span className="absolute top-[calc(100%+10px)] left-1/2 -translate-x-1/2 font-pixel text-[11px] tracking-wider text-[#15111f] whitespace-nowrap uppercase">
                     {wp.label}
                   </span>
                 </div>
@@ -529,8 +571,9 @@ export function WorldHero({
           </div>
         )}
 
+        {/* Main Hero Overlay */}
         <div
-          className="relative z-20 max-w-[1440px] mx-auto px-4 m:px-8 pt-20 m:pt-28 flex flex-col items-center text-center"
+          className="relative z-20 max-w-[1440px] mx-auto px-4 m:px-8 pt-20 m:pt-24 flex flex-col items-center text-center"
           style={{
             opacity: introOpacity,
             transform: `translate3d(0, ${-introShift}px, 0)`,
@@ -541,8 +584,7 @@ export function WorldHero({
             id="hero-title"
             className="hero-title text-display tracking-[0.01em] text-[#fff7e6] hero-wordmark-shadow uppercase mb-5 m:mb-7"
           >
-            <span className="inline-block mr-[0.22em]">Shaizan</span>
-            <span className="inline-block">Alam</span>
+            <span className="inline-block">Shaizan</span>
           </h1>
 
           <div className="px-box bg-[#fff7e6] max-w-[590px] px-5 py-4 m:px-7 m:py-5 mb-6">
@@ -572,6 +614,7 @@ export function WorldHero({
           </div>
         </div>
 
+        {/* +1 Coin Popups */}
         {coinPops.map((pop) => (
           <span
             key={pop.key}
@@ -581,28 +624,29 @@ export function WorldHero({
           </span>
         ))}
 
+        {/* RPG Signpost Dialogue Box */}
         {activeWaypoint && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute inset-x-0 bottom-[52px] z-30 px-4 flex justify-center"
+            className="absolute inset-x-0 bottom-[44px] z-30 px-4 flex justify-center"
           >
             <div className="relative w-[min(640px,100%)] px-box bg-[#fff7e6] px-5 pt-4 pb-5 text-[#15111f]">
               <span className="absolute -top-5 left-4 bg-[#f29b38] px-box-sm [--bw:3px] [--sh:transparent] px-2.5 py-0.5 ui-label font-bold text-[#15111f]">
                 {activeWaypoint.label}
               </span>
 
-              <div className="relative pt-1 pr-20">
-                <p className="text-body leading-snug">
-                  <span className="invisible" aria-hidden="true">
+              <div className="flex items-end justify-between gap-4 pt-1">
+                <p className="grid text-body leading-snug flex-1">
+                  <span className="col-start-1 row-start-1 invisible" aria-hidden="true">
                     {activeWaypoint.dialogue}
                   </span>
-                  <span className="absolute inset-0 pt-1">
+                  <span className="col-start-1 row-start-1">
                     {typedDialogue}
                   </span>
                 </p>
                 <a
                   href={activeWaypoint.href}
-                  className="absolute right-0 bottom-0 ui-label text-[#4b3d6e] hover:text-[#e14b3b] flex items-center gap-1 whitespace-nowrap"
+                  className="ui-label text-[#4b3d6e] hover:text-[#e14b3b] flex items-center gap-1 whitespace-nowrap shrink-0"
                 >
                   <span>Go there</span>
                   <span className="animate-blink-fast" aria-hidden="true">
@@ -614,6 +658,7 @@ export function WorldHero({
           </div>
         )}
 
+        {/* Bottom Control Strip */}
         <div
           onClick={(e) => e.stopPropagation()}
           className="absolute inset-x-0 bottom-0 h-8 bg-[#2a2142] text-[#fff7e6]/80 px-4 m:px-8 flex items-center justify-between ui-label text-xs z-20"

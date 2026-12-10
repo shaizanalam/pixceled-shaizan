@@ -173,7 +173,7 @@ export function FooterSection() {
       <p
         className="wordmark mx-auto mt-4 flex max-w-[1440px] justify-between overflow-hidden px-4 m:px-8 pb-3 font-pixel font-normal leading-[0.8] text-[#f29b38] footer-wordmark-shadow uppercase select-none"
         style={{
-          fontSize: "calc(min(100vw, 90rem) / 6.75 - 0.5rem)",
+          fontSize: "clamp(2.4rem, 10.6vw, 9.75rem)",
         }}
       >
         {wordmark.split("").map((ch, idx) => (

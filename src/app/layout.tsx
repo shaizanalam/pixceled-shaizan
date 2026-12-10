@@ -59,7 +59,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${figtree.variable} ${pixelifySans.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${figtree.variable} ${pixelifySans.variable}`}
+    >
       <body className="antialiased selection:bg-[#f29b38] selection:text-[#15111f]">
         {children}
       </body>

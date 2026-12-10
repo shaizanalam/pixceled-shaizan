@@ -161,7 +161,7 @@ export function LevelsSection() {
                   <div>
                     <h3
                       id="level-title"
-                      className="text-h2 leading-[0.9] text-[#15111f] mb-4"
+                      className="font-pixel font-semibold text-[clamp(2.25rem,1.4rem+2.4vw,3.75rem)] leading-[0.92] text-[#15111f] mb-4"
                     >
                       {selected.title}
                     </h3>
