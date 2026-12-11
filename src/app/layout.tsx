@@ -38,6 +38,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: PROFILE.name, url: PROFILE.website }],
   creator: PROFILE.name,
+  verification: {
+    google: "FMZmYP8fD5Fb2r5-ajOP3C53QVIq9kKIFSzV_ensm34",
+  },
   openGraph: {
     title: `${PROFILE.name} — Full-Stack Developer & AI Builder`,
     description:

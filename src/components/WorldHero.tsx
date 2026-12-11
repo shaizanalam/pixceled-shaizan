@@ -573,7 +573,7 @@ export function WorldHero({
 
         {/* Main Hero Overlay */}
         <div
-          className="relative z-20 max-w-[1440px] mx-auto px-4 m:px-8 pt-20 m:pt-24 flex flex-col items-center text-center"
+          className="relative z-20 max-w-[1440px] mx-auto px-4 m:px-8 pt-24 flex flex-col items-center text-center"
           style={{
             opacity: introOpacity,
             transform: `translate3d(0, ${-introShift}px, 0)`,
