@@ -5,7 +5,7 @@
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-592a416ed9bbc34f.js",
-      "static/chunks/app/_not-found/page-f187ad254cc1b0eb.js"
+      "static/chunks/app/_not-found/page-dc3d89f1865b847c.js"
     ],
     "/not-found": [
       "static/chunks/webpack-aed0182c54f5d2a0.js",
@@ -21,31 +21,43 @@
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-592a416ed9bbc34f.js",
-      "static/css/de3e79ec1b24cb56.css",
+      "static/css/066cbd1ba276d49b.css",
       "static/chunks/app/layout-ebdb7a16649912cb.js"
     ],
-    "/page": [
+    "/robots.txt/route": [
       "static/chunks/webpack-aed0182c54f5d2a0.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-592a416ed9bbc34f.js",
-      "static/chunks/619-ba102abea3e3d0e4.js",
-      "static/chunks/754-050fdfebe80c528e.js",
-      "static/chunks/496-3138fed2b0cba31e.js",
-      "static/chunks/282-2df031bff955009c.js",
-      "static/chunks/591-247602062e6334fd.js",
-      "static/chunks/app/page-91499af0af8ee1fb.js"
+      "static/chunks/app/robots.txt/route-dc3d89f1865b847c.js"
     ],
-    "/privacy/page": [
+    "/manifest.webmanifest/route": [
       "static/chunks/webpack-aed0182c54f5d2a0.js",
       "static/chunks/4bd1b696-c023c6e3521b1417.js",
       "static/chunks/255-73938ce8a8eac1ad.js",
       "static/chunks/main-app-592a416ed9bbc34f.js",
-      "static/chunks/619-ba102abea3e3d0e4.js",
-      "static/chunks/754-050fdfebe80c528e.js",
-      "static/chunks/282-2df031bff955009c.js",
-      "static/chunks/591-247602062e6334fd.js",
-      "static/chunks/app/privacy/page-3861f25d8ba02edb.js"
+      "static/chunks/app/manifest.webmanifest/route-dc3d89f1865b847c.js"
+    ],
+    "/sitemap.xml/route": [
+      "static/chunks/webpack-aed0182c54f5d2a0.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-592a416ed9bbc34f.js",
+      "static/chunks/app/sitemap.xml/route-dc3d89f1865b847c.js"
+    ],
+    "/twitter-image/route": [
+      "static/chunks/webpack-aed0182c54f5d2a0.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-592a416ed9bbc34f.js",
+      "static/chunks/app/twitter-image/route-dc3d89f1865b847c.js"
+    ],
+    "/opengraph-image/route": [
+      "static/chunks/webpack-aed0182c54f5d2a0.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-592a416ed9bbc34f.js",
+      "static/chunks/app/opengraph-image/route-dc3d89f1865b847c.js"
     ],
     "/terms/page": [
       "static/chunks/webpack-aed0182c54f5d2a0.js",
@@ -57,6 +69,29 @@
       "static/chunks/282-2df031bff955009c.js",
       "static/chunks/591-247602062e6334fd.js",
       "static/chunks/app/terms/page-3861f25d8ba02edb.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-aed0182c54f5d2a0.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-592a416ed9bbc34f.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/754-050fdfebe80c528e.js",
+      "static/chunks/496-3138fed2b0cba31e.js",
+      "static/chunks/282-2df031bff955009c.js",
+      "static/chunks/591-247602062e6334fd.js",
+      "static/chunks/app/page-356c421ca62ba2bf.js"
+    ],
+    "/privacy/page": [
+      "static/chunks/webpack-aed0182c54f5d2a0.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-73938ce8a8eac1ad.js",
+      "static/chunks/main-app-592a416ed9bbc34f.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/754-050fdfebe80c528e.js",
+      "static/chunks/282-2df031bff955009c.js",
+      "static/chunks/591-247602062e6334fd.js",
+      "static/chunks/app/privacy/page-3861f25d8ba02edb.js"
     ]
   }
 }

@@ -1,7 +1,12 @@
 {
-  "/icon.svg/route": "/icon.svg",
   "/_not-found/page": "/_not-found",
+  "/icon.svg/route": "/icon.svg",
+  "/robots.txt/route": "/robots.txt",
+  "/manifest.webmanifest/route": "/manifest.webmanifest",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/twitter-image/route": "/twitter-image",
+  "/opengraph-image/route": "/opengraph-image",
+  "/terms/page": "/terms",
   "/page": "/",
-  "/privacy/page": "/privacy",
-  "/terms/page": "/terms"
+  "/privacy/page": "/privacy"
 }

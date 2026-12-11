@@ -1,72 +1,119 @@
-"use client";
+import type { Metadata } from "next";
+import { HomeClient } from "@/components/HomeClient";
+import { CARTRIDGES, FAQS, PROFILE } from "@/data/portfolio";
+import { getSiteUrl } from "@/lib/seo";
 
-import React, { useCallback, useState } from "react";
-import { MotionConfig } from "motion/react";
-import { Navbar } from "@/components/Navbar";
-import { WorldHero } from "@/components/WorldHero";
-import { LevelsSection } from "@/components/LevelsSection";
-import { PlayerSection } from "@/components/PlayerSection";
-import { ShopSection } from "@/components/ShopSection";
-import { QuestsSection } from "@/components/QuestsSection";
-import { PartySection } from "@/components/PartySection";
-import { QuestionsSection } from "@/components/QuestionsSection";
-import { ContactSection } from "@/components/ContactSection";
-import { FooterSection } from "@/components/FooterSection";
-import { NewGameModal } from "@/components/ContactForm";
-import { PixelHillDivider } from "@/components/PixelArt";
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
-  const [coins, setCoins] = useState(0);
-  const [contactOpen, setContactOpen] = useState(false);
+  const siteUrl = getSiteUrl();
 
-  const handleCollectCoin = useCallback(() => {
-    setCoins((c) => c + 1);
-  }, []);
-
-  const openContact = useCallback(() => {
-    setContactOpen(true);
-  }, []);
-
-  const closeContact = useCallback(() => {
-    setContactOpen(false);
-  }, []);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: PROFILE.name,
+        alternateName: PROFILE.shortName,
+        url: siteUrl,
+        description: PROFILE.heroIntro,
+        jobTitle: PROFILE.playerClass,
+        address: {
+          "@type": "PostalAddress",
+          addressRegion: "Chhattisgarh",
+          addressCountry: "IN",
+        },
+        alumniOf: {
+          "@type": "EducationalOrganization",
+          name: "Krishna Public School",
+        },
+        memberOf: {
+          "@type": "Organization",
+          name: "Turing Tribe Club",
+        },
+        knowsAbout: [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "Supabase",
+          "PostgreSQL",
+          "Python",
+          "Flask",
+          "Gemini API",
+          "Groq",
+          "ESP32",
+          "Arduino",
+          "WebRTC",
+        ],
+        sameAs: [
+          PROFILE.githubUrl,
+          PROFILE.website,
+          "https://techfestkps.com",
+          "https://www.chhattisgarhcoachinginstitute.com/",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: `${PROFILE.name} — Portfolio`,
+        description: PROFILE.heroIntro,
+        publisher: { "@id": `${siteUrl}/#person` },
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${siteUrl}/#profilepage`,
+        url: siteUrl,
+        name: `${PROFILE.name} | Full-Stack Developer, AI Builder & IoT Tinkerer`,
+        mainEntity: { "@id": `${siteUrl}/#person` },
+        isPartOf: { "@id": `${siteUrl}/#website` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${siteUrl}/#projects`,
+        name: "Featured Projects by Shaizan Alam",
+        itemListElement: CARTRIDGES.map((item, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: item.title,
+            description: item.body,
+            applicationCategory: item.genre,
+            url: item.liveUrl || item.sourceUrl || siteUrl,
+            author: { "@id": `${siteUrl}/#person` },
+          },
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteUrl}/#faq`,
+        mainEntity: FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col">
-        <Navbar coins={coins} onOpenContact={openContact} />
-
-        <main>
-          <WorldHero
-            onCollectCoin={handleCollectCoin}
-            onOpenContact={openContact}
-          />
-
-          <LevelsSection />
-
-          <div className="relative bg-[#fff7e6]">
-            <PixelHillDivider colorClass="text-paper" />
-            <PlayerSection />
-            <ShopSection onOpenContact={openContact} />
-          </div>
-
-          <div data-header="dark" className="relative bg-[#2a2142]">
-            <PixelHillDivider colorClass="text-plum" />
-            <QuestsSection />
-            <PartySection />
-          </div>
-
-          <div className="relative bg-[#fff7e6]">
-            <PixelHillDivider colorClass="text-paper" />
-            <QuestionsSection />
-            <ContactSection />
-          </div>
-        </main>
-
-        <FooterSection />
-
-        <NewGameModal open={contactOpen} onClose={closeContact} />
-      </div>
-    </MotionConfig>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <HomeClient />
+    </>
   );
 }

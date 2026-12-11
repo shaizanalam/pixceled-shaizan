@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+User-Agent: Googlebot
+Allow: /
+
+Host: shaizan.runs-on.dev
+Sitemap: https://shaizan.runs-on.dev/sitemap.xml

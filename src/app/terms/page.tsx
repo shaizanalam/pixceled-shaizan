@@ -3,7 +3,17 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { PROFILE } from "@/data/portfolio";
 
 export const metadata: Metadata = {
-  title: `Terms | ${PROFILE.name}`,
+  title: "Terms",
+  description: `Terms of use for ${PROFILE.name}'s portfolio, project showcase, and repository links.`,
+  alternates: {
+    canonical: "/terms",
+  },
+  openGraph: {
+    title: `Terms | ${PROFILE.name}`,
+    description: `Terms of use for ${PROFILE.name}'s portfolio.`,
+    url: "/terms",
+    type: "website",
+  },
 };
 
 const TERMS_SECTIONS = [

@@ -3,7 +3,17 @@ import { LegalPageLayout } from "@/components/LegalPageLayout";
 import { PROFILE } from "@/data/portfolio";
 
 export const metadata: Metadata = {
-  title: `Privacy | ${PROFILE.name}`,
+  title: "Privacy",
+  description: `Privacy policy for ${PROFILE.name}'s portfolio and project inquiry form.`,
+  alternates: {
+    canonical: "/privacy",
+  },
+  openGraph: {
+    title: `Privacy | ${PROFILE.name}`,
+    description: `Privacy policy for ${PROFILE.name}'s portfolio.`,
+    url: "/privacy",
+    type: "website",
+  },
 };
 
 const PRIVACY_SECTIONS = [
